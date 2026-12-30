@@ -1,0 +1,79 @@
+{
+  "entities": {
+    "User": {
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 256 },
+        "name": { "type": "string", "maxLength": 128 },
+        "role": { "type": "string", "maxLength": 32 },
+        "tier": { "type": "string", "maxLength": 32 },
+        "createdAt": { "type": "string", "maxLength": 64 }
+      }
+    },
+    "Equipment": {
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "clientName": { "type": "string", "maxLength": 128 },
+        "equipmentType": { "type": "string", "maxLength": 64 },
+        "brandModel": { "type": "string", "maxLength": 128 },
+        "issue": { "type": "string", "maxLength": 1024 },
+        "status": { "type": "string", "maxLength": 64 },
+        "partsCost": { "type": "number" },
+        "laborCost": { "type": "number" },
+        "estimatedProfit": { "type": "number" },
+        "date": { "type": "string", "maxLength": 64 }
+      }
+    },
+    "Quote": {
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "clientName": { "type": "string", "maxLength": 128 },
+        "projectTitle": { "type": "string", "maxLength": 256 },
+        "workType": { "type": "string", "maxLength": 128 },
+        "yardSize": { "type": "string", "maxLength": 128 },
+        "totalUsd": { "type": "number" },
+        "status": { "type": "string", "maxLength": 64 },
+        "date": { "type": "string", "maxLength": 64 }
+      }
+    },
+    "Ticket": {
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "userEmail": { "type": "string", "maxLength": 256 },
+        "userName": { "type": "string", "maxLength": 128 },
+        "subject": { "type": "string", "maxLength": 256 },
+        "message": { "type": "string", "maxLength": 1024 },
+        "status": { "type": "string", "maxLength": 32 },
+        "adminReply": { "type": "string", "maxLength": 1024 },
+        "createdAt": { "type": "string", "maxLength": 64 }
+      }
+    }
+  },
+  "firestore": {
+    "paths": {
+      "users/{userId}": {
+        "schema": "User",
+        "read": "request.auth != null",
+        "write": "request.auth != null && request.auth.uid == userId"
+      },
+      "equipment/{eqId}": {
+        "schema": "Equipment",
+        "read": "request.auth != null && (resource.data.userId == request.auth.uid || request.auth.token.email == 'janejhonson32@gmail.com')",
+        "write": "request.auth != null && (request.resource.data.userId == request.auth.uid || request.auth.token.email == 'janejhonson32@gmail.com')"
+      },
+      "quotes/{quoteId}": {
+        "schema": "Quote",
+        "read": "request.auth != null && (resource.data.userId == request.auth.uid || request.auth.token.email == 'janejhonson32@gmail.com')",
+        "write": "request.auth != null && (request.resource.data.userId == request.auth.uid || request.auth.token.email == 'janejhonson32@gmail.com')"
+      },
+      "tickets/{ticketId}": {
+        "schema": "Ticket",
+        "read": "request.auth != null && (resource.data.userId == request.auth.uid || request.auth.token.email == 'janejhonson32@gmail.com')",
+        "write": "request.auth != null && (request.resource.data.userId == request.auth.uid || request.auth.token.email == 'janejhonson32@gmail.com')"
+      }
+    }
+  }
+}

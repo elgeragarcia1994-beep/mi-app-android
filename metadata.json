@@ -1,0 +1,6 @@
+{
+  "name": "THE LAWN KING",
+  "description": "Asistente comercial todo-en-uno para profesionales y emprendedores de jardinería y reparación de equipos de motor",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
